@@ -1,0 +1,5 @@
+# フォント。make install で Nerd Font を入れる前提（LazyVim のアイコン表示に必要）
+font-family = JetBrainsMono Nerd Font
+
+# SSH 先に terminfo を送り、環境変数も引き継ぐ。接続先で表示が崩れるのを防ぐ
+shell-integration-features = ssh-terminfo,ssh-env

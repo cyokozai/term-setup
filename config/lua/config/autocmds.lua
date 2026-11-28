@@ -1,0 +1,3 @@
+-- 自分用の autocmd をここに書く（LazyVim の既定は変更しない）
+-- 既定の一覧: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
+-- 例: vim.api.nvim_create_autocmd("FileType", { pattern = "markdown", callback = function() vim.opt_local.wrap = true end })
