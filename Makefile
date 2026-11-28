@@ -157,11 +157,14 @@ apply: $(MARKER) ## config/ 以下を ~/.config/$(APPNAME) に配置
 	  echo " ok $$f"; \
 	done
 
-ghostty: ## Ghostty の設定を配置
-	@$(STRICT) dst="$(GHOSTTY_DIR)/config.ghostty"; mkdir -p "$(GHOSTTY_DIR)"; \
-	if [ -e "$$dst" ] || [ -L "$$dst" ]; then ts=$$(date +%Y%m%d-%H%M%S); mv "$$dst" "$$dst.bak.$$ts"; echo " ok backup: $$dst.bak.$$ts"; fi; \
-	if [ "$(LINK)" = 1 ]; then ln -s "$(CURDIR)/ghostty/config.ghostty" "$$dst"; else cp "$(CURDIR)/ghostty/config.ghostty" "$$dst"; fi; \
-	echo " ok $$dst"
+ghostty: ## Ghostty の設定と背景画像を配置
+	@$(STRICT) mkdir -p "$(GHOSTTY_DIR)"; \
+	for f in config.ghostty background.jpg; do \
+	  dst="$(GHOSTTY_DIR)/$$f"; \
+	  if [ -e "$$dst" ] || [ -L "$$dst" ]; then ts=$$(date +%Y%m%d-%H%M%S); mv "$$dst" "$$dst.bak.$$ts"; echo " ok backup: $$dst.bak.$$ts"; fi; \
+	  if [ "$(LINK)" = 1 ]; then ln -s "$(CURDIR)/ghostty/$$f" "$$dst"; else cp "$(CURDIR)/ghostty/$$f" "$$dst"; fi; \
+	  echo " ok $$dst"; \
+	done
 
 sync: ## プラグインを headless で同期（Lazy! sync）
 	nvim --headless "+Lazy! sync" +qa

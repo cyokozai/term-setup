@@ -3,3 +3,13 @@ font-family = JetBrainsMono Nerd Font
 
 # SSH 先に terminfo を送り、環境変数も引き継ぐ。接続先で表示が崩れるのを防ぐ
 shell-integration-features = ssh-terminfo,ssh-env
+
+# 背景画像。相対パスは、この設定ファイルを置いた場所（make ghostty が background.jpg も同じ場所に置く）が基準
+background-image = background.jpg
+
+# ウィンドウ全体を覆うように拡大し、中央に合わせる
+background-image-fit = cover
+background-image-position = center
+
+# 画像の濃さ（0〜1）。写真が明るいので文字が読めるよう 0.25 に薄めた仮の値。好みに合わせて調整する
+background-image-opacity = 0.25
