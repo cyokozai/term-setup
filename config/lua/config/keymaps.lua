@@ -1,0 +1,3 @@
+-- 自分用のキーマップをここに書く（LazyVim の既定は変更しない）
+-- 既定の一覧: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
+-- 例: vim.keymap.set("n", "<leader>xx", "<cmd>echo 'hi'<cr>", { desc = "例" })

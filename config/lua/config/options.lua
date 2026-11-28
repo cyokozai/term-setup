@@ -1,0 +1,3 @@
+-- 自分用のオプションをここに書く（LazyVim の既定は変更しない）
+-- 既定の一覧: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
+-- 例: vim.opt.relativenumber = false
