@@ -1,5 +1,5 @@
 # =============================================================================
-#  nvim-setup: Neovim + LazyVim + 自分用カスタム設定（config/）を make で導入
+#  term-setup: Neovim + LazyVim + 自分用カスタム設定（config/）を make で導入
 #
 #    make                       ターゲット一覧
 #    make install               依存ツール → LazyVim starter → カスタム設定 → プラグイン同期
@@ -26,6 +26,7 @@ DATA      := $(or $(XDG_DATA_HOME),$(HOME)/.local/share)/$(APPNAME)
 STATE     := $(or $(XDG_STATE_HOME),$(HOME)/.local/state)/$(APPNAME)
 CACHE     := $(or $(XDG_CACHE_HOME),$(HOME)/.cache)/$(APPNAME)
 MARKER    := $(CONFIG)/.nvim-setup-managed
+GHOSTTY_DIR := $(or $(XDG_CONFIG_HOME),$(HOME)/.config)/ghostty
 LOCAL_BIN := $(HOME)/.local/bin
 LOCAL_OPT := $(HOME)/.local/opt
 
@@ -47,7 +48,7 @@ VGE    = vge() { awk -v a="$$1" -v b="$$2" 'BEGIN { split(a, x, "."); split(b, y
 # nvim_ver : インストール済み nvim のバージョン（無ければ空）
 NVIM_VER = nvim_ver() { nvim --version 2>/dev/null | head -n1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' || true; };
 
-.PHONY: help install update apply sync check health try try-clean uninstall guard \
+.PHONY: help install update apply sync check health try try-clean uninstall guard ghostty \
         deps deps-brew deps-apt nvim-bin lazygit-bin tree-sitter-bin
 
 help: ## ターゲット一覧
@@ -59,7 +60,7 @@ help: ## ターゲット一覧
 install: deps check apply sync ## 依存ツール + LazyVim + カスタム設定を導入
 	@echo
 	@echo "完了: $(if $(filter nvim,$(APPNAME)),nvim,NVIM_APPNAME=$(APPNAME) nvim) で起動 → :LazyHealth で確認"
-	@echo "Ghostty: ~/.config/ghostty/config に font-family = JetBrainsMono Nerd Font"
+	@echo "Ghostty: make ghostty で設定を配置"
 
 update: guard check apply sync ## カスタム設定を再適用してプラグインを同期
 
@@ -155,6 +156,12 @@ apply: $(MARKER) ## config/ 以下を ~/.config/$(APPNAME) に配置
 	  if [ "$(LINK)" = 1 ]; then ln -s "$(OVERLAY)/$$f" "$(CONFIG)/$$f"; else cp "$(OVERLAY)/$$f" "$(CONFIG)/$$f"; fi; \
 	  echo " ok $$f"; \
 	done
+
+ghostty: ## Ghostty の設定を配置
+	@$(STRICT) dst="$(GHOSTTY_DIR)/config.ghostty"; mkdir -p "$(GHOSTTY_DIR)"; \
+	if [ -e "$$dst" ] || [ -L "$$dst" ]; then ts=$$(date +%Y%m%d-%H%M%S); mv "$$dst" "$$dst.bak.$$ts"; echo " ok backup: $$dst.bak.$$ts"; fi; \
+	if [ "$(LINK)" = 1 ]; then ln -s "$(CURDIR)/ghostty/config.ghostty" "$$dst"; else cp "$(CURDIR)/ghostty/config.ghostty" "$$dst"; fi; \
+	echo " ok $$dst"
 
 sync: ## プラグインを headless で同期（Lazy! sync）
 	nvim --headless "+Lazy! sync" +qa
