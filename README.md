@@ -1,5 +1,7 @@
 # term-setup
 
+![DJ コントローラーを操作する手](docs/images/header.jpg)
+
 Neovim（LazyVim）と Ghostty の設定を、`make` で導入するリポジトリ。自分用の設定を `config/` と `ghostty/` に置き、LazyVim の starter に重ねて配置する。
 
 初めて使うときは [QUICKSTART.md](QUICKSTART.md) を上から順に実行する。
