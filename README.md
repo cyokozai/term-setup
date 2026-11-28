@@ -56,6 +56,18 @@ SSH 先の Linux 機でも、同じ手順で `make install` すれば同じ Neov
 
 既存ファイルの編集は nvim の再起動で効く。`config/` に新しいファイルを足したときは `make update` で配置する。
 
+## 配色と言語ごとの色分け
+
+カラースキームの候補を 6 つ入れてある。tokyonight（既定）、catppuccin、kanagawa、rose-pine、nightfox、onedark。nvim の中で `<leader>uC` を押すと、候補をプレビューしながら選べる。決めたら `config/lua/plugins/colorscheme.lua` に `{ "LazyVim/LazyVim", opts = { colorscheme = "kanagawa" } }` のように書く。
+
+どのテーマも背景を透過にして、Ghostty の背景画像が nvim の中でも見えるようにしてある。`<leader>uB` で透過のオン・オフを切り替える。色を正確に見比べたいときは、オフにして背景を塗る。起動時から塗っておきたいときは、`config/lua/config/options.lua` の `vim.g.user_transparent` を `false` にする。
+
+シェル（bash・sh・zsh）、Go、YAML、Terraform / HCL は、treesitter で色分けする。zsh のファイルは bash の parser で色を付ける。Go・YAML・Terraform の LSP などは、`config/lazyvim.json` の extras（`lang.go`・`lang.yaml`・`lang.terraform`）で入れる。YAML の入れ子の深さが分かるよう、インデントガイドは階層ごとに色を変えてある。Terraform / HCL の括弧も、深さごとに色が変わる。
+
+`samples/` に sh・go・yaml・tf の見本がある。テーマを見比べるときに開く。
+
+`config/lazyvim.json` は LazyVim が起動時に書き換えるので、`LINK=1` でもコピーで配置する。`:LazyExtras` で extras を足したときは、`config/lazyvim.json` にも同じ変更を書き写す。書き写さないと、次の `make update` で元に戻る。
+
 ## Ghostty
 
 `ghostty/config.ghostty` に、フォント（`JetBrainsMono Nerd Font`）と、SSH 先へ terminfo を送る設定（`shell-integration-features = ssh-terminfo,ssh-env`）を置く。配置先は `$XDG_CONFIG_HOME/ghostty/config.ghostty`（未設定なら `~/.config/ghostty/config.ghostty`）。macOS では、そのあとに `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` も読まれる。
