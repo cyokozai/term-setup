@@ -59,3 +59,5 @@ SSH 先の Linux 機でも、同じ手順で `make install` すれば同じ Neov
 ## Ghostty
 
 `ghostty/config.ghostty` に、フォント（`JetBrainsMono Nerd Font`）と、SSH 先へ terminfo を送る設定（`shell-integration-features = ssh-terminfo,ssh-env`）を置く。配置先は `$XDG_CONFIG_HOME/ghostty/config.ghostty`（未設定なら `~/.config/ghostty/config.ghostty`）。macOS では、そのあとに `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` も読まれる。
+
+背景には `ghostty/background.jpg`（冒頭と同じ画像）を使い、`make ghostty` が設定と同じ場所に配置する。濃さは `config.ghostty` の `background-image-opacity` で変える（小さいほど薄い。仮の値は 0.25）。背景は手元の Ghostty が描くので、SSH 先の機械には何も置かなくてよい。

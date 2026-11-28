@@ -59,7 +59,9 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 make ghostty
 ```
 
-`ghostty/config.ghostty` が `~/.config/ghostty/config.ghostty`（`XDG_CONFIG_HOME` を設定していればその下）に配置される。既存のファイルがあれば `.bak.<日時>` に退避される。配置したら Ghostty を再起動するか、設定をリロードする。
+`ghostty/config.ghostty` と背景画像 `ghostty/background.jpg` が `~/.config/ghostty/`（`XDG_CONFIG_HOME` を設定していればその下）に配置される。既存のファイルがあれば、それぞれ `.bak.<日時>` に退避される。配置したら Ghostty を再起動するか、設定をリロードする。
+
+背景画像の濃さは `ghostty/config.ghostty` の `background-image-opacity` で変える（小さいほど薄い）。背景は手元の Ghostty が描くので、SSH 先の機械には関係しない。
 
 フォントの `JetBrainsMono Nerd Font` は、macOS では `make install` の中で brew の cask として入る。Linux では自動で入らない。SSH 先で使うだけなら、フォントは手元の Mac にあればよい。
 
