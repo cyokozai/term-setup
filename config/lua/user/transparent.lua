@@ -54,7 +54,8 @@ function M.set(on)
   for _, t in ipairs(M.themes) do
     local p = Config.plugins[t.plugin]
     if p and p._.loaded then
-      require(t.main).setup(Plugin.values(p, "opts", false))
+      -- values() は最初の結果を覚えているので、_values() で opts を計算し直す
+      require(t.main).setup(Plugin._values(p, p, "opts", false))
     end
   end
   if vim.g.colors_name then
