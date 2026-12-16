@@ -1,0 +1,72 @@
+# 色分けを見比べるためのサンプル（値はすべて例）
+# 1 つ目のドキュメント: anchor / alias / マージ
+defaults: &defaults
+  image: registry.example.com/app:1.2.3
+  replicas: 2
+  resources:
+    limits: { cpu: "500m", memory: 256Mi }
+
+services:
+  web:
+    <<: *defaults
+    ports: [80, 443]
+    env:
+      DEBUG: false # 真偽値
+      VERBOSE: yes # YAML 1.1 では真偽値、1.2 では文字列
+      CACHE_TTL: 3600 # 整数
+      RATIO: 0.75 # 小数
+      MAX: 1e3 # 指数
+      OCTAL: 0o755
+      EMPTY: null
+      TILDE: ~
+      QUOTED: "123" # 文字列の数字
+      SINGLE: 'it''s'
+  worker:
+    <<: *defaults
+    replicas: 1
+---
+# 2 つ目のドキュメント: 複数行文字列
+literal: |
+  改行を
+  そのまま残す
+folded: >
+  折りたたんで
+  1 行にする
+keep: |+
+  末尾の改行を残す
+
+strip: >-
+  末尾の改行を削る
+---
+# 3 つ目のドキュメント: 深い入れ子（インデントガイドの色分けを見る）
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo
+  labels:
+    app.kubernetes.io/name: demo
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          image: registry.example.com/app:1.2.3
+          env:
+            - name: UPSTREAM
+              valueFrom:
+                configMapKeyRef:
+                  name: demo-config
+                  key: upstream
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+      nodeSelector:
+        kubernetes.io/os: linux
+  dates:
+    - 2026-11-29
+    - 2026-11-29T12:00:00Z
+  tagged: !!str 42
+  hosts:
+    ? web1.example.com
+    : 192.0.2.10
+...

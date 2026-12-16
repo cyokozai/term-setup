@@ -77,6 +77,16 @@ nvim の中で次を実行し、警告やエラーがないか確認する。
 :LazyHealth
 ```
 
+## 7. テーマを見比べる
+
+```sh
+nvim samples/sample.yaml
+```
+
+`<leader>uC`（`<leader>` は Space）でテーマを選ぶ。選択中はプレビューされる。`<leader>uB` を押すと、背景の透過のオン・オフが切り替わる。
+
+最初の起動では、treesitter の parser のコンパイルが裏で続く。色が付かないファイルがあれば、しばらく待つか、nvim を開き直す。
+
 ## 既存の設定を壊さずに試す
 
 `~/.config/nvim` に触らず、別環境として導入できる。依存ツールの導入（`deps`）は通常の `make install` と同じく実行される。

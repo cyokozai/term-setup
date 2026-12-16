@@ -149,11 +149,12 @@ $(MARKER):
 	rm -rf "$(CONFIG)/.git"
 	touch "$@"
 
+# lazyvim.json は LazyVim が起動時に書き換える（news の記録・:LazyExtras）ので、LINK=1 でも常にコピーする
 apply: $(MARKER) ## config/ 以下を ~/.config/$(APPNAME) に配置
 	@$(STRICT) cd "$(OVERLAY)"; \
 	find . -type f | sed 's|^\./||' | sort | while IFS= read -r f; do \
 	  mkdir -p "$(CONFIG)/$$(dirname "$$f")"; rm -f "$(CONFIG)/$$f"; \
-	  if [ "$(LINK)" = 1 ]; then ln -s "$(OVERLAY)/$$f" "$(CONFIG)/$$f"; else cp "$(OVERLAY)/$$f" "$(CONFIG)/$$f"; fi; \
+	  if [ "$(LINK)" = 1 ] && [ "$$f" != lazyvim.json ]; then ln -s "$(OVERLAY)/$$f" "$(CONFIG)/$$f"; else cp "$(OVERLAY)/$$f" "$(CONFIG)/$$f"; fi; \
 	  echo " ok $$f"; \
 	done
 

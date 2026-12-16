@@ -16,3 +16,10 @@ if vim.env.SSH_TTY then
   }
   vim.opt.clipboard = "unnamedplus"
 end
+
+-- zsh のファイル（.zsh / .zshrc など）を bash の treesitter parser で色付けする
+vim.treesitter.language.register("bash", "zsh")
+
+-- 背景透過（Ghostty の背景画像を透かす）。false で起動時から塗る。<leader>uB で切り替え
+vim.g.user_transparent = true
+require("user.transparent").setup()
